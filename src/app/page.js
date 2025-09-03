@@ -1,103 +1,91 @@
-import Image from "next/image";
+import Scene from '../components/Scene'
+import Cart from '../components/Cart'
+import CartButton from '../components/CartButton'
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <main className="relative w-full h-screen bg-gradient-to-br from-blue-50 to-indigo-100 overflow-hidden">
+      {/* Modern Floating Instructions Panel */}
+      <div className="absolute top-6 left-6 z-20 bg-white/90 backdrop-blur-lg border border-white/20 shadow-2xl rounded-2xl p-6 max-w-80 transform hover:scale-105 transition-all duration-300">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+            <span className="text-white text-xl">🛒</span>
+          </div>
+          <div>
+            <h1 className="text-xl font-bold text-gray-800">Virtual Store</h1>
+            <p className="text-sm text-gray-500">Interactive Shopping Experience</p>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        
+        <div className="space-y-3 text-sm">
+          <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+            <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+              <span className="text-blue-600 text-xs font-bold">⌨️</span>
+            </div>
+            <div>
+              <p className="font-medium text-gray-700">Movement</p>
+              <p className="text-gray-500">WASD or Arrow keys</p>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+            <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+              <span className="text-green-600 text-xs font-bold">🖱️</span>
+            </div>
+            <div>
+              <p className="font-medium text-gray-700">Camera</p>
+              <p className="text-gray-500">Drag to rotate, scroll to zoom</p>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-3 p-2 bg-purple-50 rounded-lg">
+            <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+              <span className="text-purple-600 text-xs font-bold">📦</span>
+            </div>
+            <div>
+              <p className="font-medium text-gray-700">Shopping</p>
+              <p className="text-gray-500">Hover & click products</p>
+            </div>
+          </div>
+        </div>
+        
+        <div className="mt-4 pt-4 border-t border-gray-200">
+          <div className="flex items-center justify-between text-xs text-gray-500">
+            <span>Built with Three.js & Next.js</span>
+            <div className="flex gap-1">
+              <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+              <span>Live</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      {/* Enhanced Cart Button */}
+      <div className="absolute top-6 right-6 z-20">
+        <CartButton />
+      </div>
+      
+      {/* Performance Stats (Optional) */}
+      <div className="absolute bottom-6 right-6 z-20 bg-black/60 backdrop-blur-sm text-white px-4 py-2 rounded-lg text-xs font-mono">
+        <div className="flex items-center gap-2">
+          <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+          <span>WebGL Rendering Active</span>
+        </div>
+      </div>
+      
+      {/* Fullscreen 3D Scene */}
+      <Scene />
+      
+      {/* Cart Modal */}
+      <Cart />
+      
+      {/* Loading Overlay (you can enhance this) */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center z-10 pointer-events-none opacity-0 transition-opacity duration-1000">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-600 font-medium">Loading Virtual Store...</p>
+        </div>
+      </div>
+    </main>
   );
 }
